@@ -1,0 +1,6 @@
+[project]
+name = "santa-python"
+version = "0.1.0"
+description = "Weihnachts-Challenge: Touren für den Rentierschlitten optimieren"
+requires-python = ">=3.12"
+dependencies = []
