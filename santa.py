@@ -29,8 +29,8 @@ def geschenke_laden() -> dict[int, Geschenk]:
     geschenke = {}
     with DATEN.open(encoding="utf-8-sig", newline="") as datei:
         for zeile in csv.DictReader(datei, delimiter=";"):
-            g = Geschenk(int(zeile["GiftId"]), float(zeile["Latitude"]),
-                         float(zeile["Longitude"]), float(zeile["Weight"]))
+            g = Geschenk(int(zeile["GeschenkId"]), float(zeile["Breitengrad"]),
+                         float(zeile["Laengengrad"]), float(zeile["Gewicht"]))
             if g.id in geschenke or not (0 < g.gewicht <= KAPAZITAET):
                 raise ValueError(f"Ungültiges Geschenk: {g.id}")
             geschenke[g.id] = g
@@ -54,10 +54,10 @@ def lesen(dateiname: Path) -> list[list[int]]:
     gruppen: dict[int, dict[int, int]] = {}
     with dateiname.open(encoding="utf-8-sig", newline="") as datei:
         leser = csv.DictReader(datei)
-        if set(leser.fieldnames or []) != {"tour", "reihenfolge", "GiftId"}:
-            raise ValueError("CSV-Spalten müssen tour,reihenfolge,GiftId sein.")
+        if set(leser.fieldnames or []) != {"tour", "reihenfolge", "GeschenkId"}:
+            raise ValueError("CSV-Spalten müssen tour,reihenfolge,GeschenkId sein.")
         for zeile in leser:
-            tour, position, paket = (int(zeile[k]) for k in ("tour", "reihenfolge", "GiftId"))
+            tour, position, paket = (int(zeile[k]) for k in ("tour", "reihenfolge", "GeschenkId"))
             if tour < 1 or position < 1:
                 raise ValueError("Tour und Reihenfolge müssen positive ganze Zahlen sein.")
             stopps = gruppen.setdefault(tour, {})
