@@ -74,7 +74,7 @@ Die Ausgabe ist `Entfernung: 10007.543 km`.
 
 Der mitgelieferte Prüfer verwendet Python. Für Ihre eigene Lösung müssen Sie kein Python verwenden.
 
-Voraussetzung: `uv` ist installiert. Öffnen Sie ein Terminal im Projektordner und prüfen Sie die Installation:
+Voraussetzung: [`uv`](https://docs.astral.sh/uv/getting-started/installation/) ist installiert. Öffnen Sie ein Terminal im Projektordner und prüfen Sie die Installation:
 
 ```sh
 uv --version
