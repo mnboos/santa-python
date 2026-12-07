@@ -25,7 +25,16 @@ Für jeden Flugabschnitt gilt:
 
 Das transportierte Gewicht besteht aus dem Schlitten und allen Geschenken, die noch an Bord sind. Nach jeder Lieferung ist die Ladung leichter. Auf dem Rückflug ist nur noch der leere Schlitten an Bord. Die Rentierbelastung ist die Summe aller Abschnitte aller Touren in kg·km.
 
-Beispiel: Der Schlitten trägt Geschenke von 20 kg und 30 kg. Auf dem ersten Abschnitt wiegt er mit Ladung 60 kg. Nach der Lieferung des 30-kg-Geschenks wiegt er noch 30 kg, auf dem Rückflug 10 kg. Für jeden Abschnitt wird die Entfernung mit dem Gewicht auf diesem Abschnitt multipliziert.
+Beispiel: Der Nikolaus startet mit zwei Geschenken: 30 kg für Ort A und 20 kg für Ort B. Der leere Schlitten wiegt 10 kg. Er liefert zuerst in A, dann in B und fliegt zurück zum Nordpol.
+
+| Flugabschnitt | Entfernung | Gewicht auf diesem Abschnitt | Belastung |
+|---|---:|---:|---:|
+| Nordpol → A | 1000 km | 10 + 30 + 20 = 60 kg | 1000 × 60 = 60 000 kg·km |
+| A → B | 500 km | 10 + 20 = 30 kg | 500 × 30 = 15 000 kg·km |
+| B → Nordpol | 1200 km | 10 kg | 1200 × 10 = 12 000 kg·km |
+| **Gesamte Tour** | | | **87 000 kg·km** |
+
+Die Rentierbelastung dieser Tour beträgt **60 000 + 15 000 + 12 000 = 87 000 kg·km**. Für weitere Touren werden deren Belastungen ebenfalls addiert.
 
 ## Daten und Abgabe
 
