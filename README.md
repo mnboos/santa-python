@@ -51,7 +51,26 @@ tour,reihenfolge,GiftId
 
 Dies sind nur Beispielzeilen, keine vollständige Abgabe. Jede Geschenk-ID aus der Datendatei muss genau einmal vorkommen.
 
-## Abgabe mit uv prüfen
+## Entfernungen auf der Erde
+
+Die Erde wird als Kugel mit Radius **6371 km** angenommen. Der Nordpol liegt bei Breitengrad 90° und Längengrad 0°. Die kürzeste Entfernung auf der Kugeloberfläche zwischen zwei Orten berechnen Sie mit der Haversine-Formel:
+
+```text
+a = sin²((φ₂ − φ₁) / 2) + cos(φ₁) × cos(φ₂) × sin²((λ₂ − λ₁) / 2)
+d = 2 × R × atan2(√a, √(1 − a))
+```
+
+Dabei sind φ die Breiten- und λ die Längengrade. Vor den trigonometrischen Berechnungen müssen die Winkel von Grad ins Bogenmass umgerechnet werden: `Radiant = Grad × π / 180`. `atan2(y, x)` nimmt zwei Argumente entgegen. Wegen möglicher Rundungsfehler wird `a` auf den Bereich von 0 bis 1 begrenzt.
+
+Das ausführbare Beispiel [`santa_distanz_beispiel.py`](santa_distanz_beispiel.py) zeigt die vollständige Funktion mit Type Hints und berechnet die Strecke vom Nordpol zum Äquator:
+
+```sh
+uv run python santa_distanz_beispiel.py
+```
+
+Die Ausgabe ist `Entfernung: 10007.543 km`.
+
+## Abgabe
 
 Der mitgelieferte Prüfer verwendet Python. Für Ihre eigene Lösung müssen Sie kein Python verwenden.
 
@@ -76,22 +95,3 @@ uv run python santa.py meine_loesung.csv
 ```
 
 Der Prüfer kontrolliert Geschenk-IDs, Reihenfolge und Ladungsgrenze. Er berechnet die Belastung inklusive Rückflug. Geben Sie bis zum Ende der zweiten Lektion Ihre beste gültige CSV-Datei ab. Die Lehrperson wertet alle Abgaben mit einer unveränderten Kopie des Prüfers und der Daten aus. Der kleinste auf sechs Nachkommastellen ausgegebene Wert gewinnt. Bei gleichem Wert wird der erste Platz geteilt.
-
-## Entfernungen auf der Erde
-
-Die Erde wird als Kugel mit Radius **6371 km** angenommen. Der Nordpol liegt bei Breitengrad 90° und Längengrad 0°. Die kürzeste Entfernung auf der Kugeloberfläche zwischen zwei Orten berechnen Sie mit der Haversine-Formel:
-
-```text
-a = sin²((φ₂ − φ₁) / 2) + cos(φ₁) × cos(φ₂) × sin²((λ₂ − λ₁) / 2)
-d = 2 × R × atan2(√a, √(1 − a))
-```
-
-Dabei sind φ die Breiten- und λ die Längengrade. Vor den trigonometrischen Berechnungen müssen die Winkel von Grad ins Bogenmass umgerechnet werden: `Radiant = Grad × π / 180`. `atan2(y, x)` nimmt zwei Argumente entgegen. Wegen möglicher Rundungsfehler wird `a` auf den Bereich von 0 bis 1 begrenzt.
-
-Das ausführbare Beispiel [`santa_distanz_beispiel.py`](santa_distanz_beispiel.py) zeigt die vollständige Funktion mit Type Hints und berechnet die Strecke vom Nordpol zum Äquator:
-
-```sh
-uv run python santa_distanz_beispiel.py
-```
-
-Die Ausgabe ist `Entfernung: 10007.543 km`.
