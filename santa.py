@@ -54,10 +54,10 @@ def lesen(dateiname: Path) -> list[list[int]]:
     gruppen: dict[int, dict[int, int]] = {}
     with dateiname.open(encoding="utf-8-sig", newline="") as datei:
         leser = csv.DictReader(datei)
-        if set(leser.fieldnames or []) != {"tour", "reihenfolge", "paket_id"}:
-            raise ValueError("CSV-Spalten müssen tour,reihenfolge,paket_id sein.")
+        if set(leser.fieldnames or []) != {"tour", "reihenfolge", "GiftId"}:
+            raise ValueError("CSV-Spalten müssen tour,reihenfolge,GiftId sein.")
         for zeile in leser:
-            tour, position, paket = (int(zeile[k]) for k in ("tour", "reihenfolge", "paket_id"))
+            tour, position, paket = (int(zeile[k]) for k in ("tour", "reihenfolge", "GiftId"))
             if tour < 1 or position < 1:
                 raise ValueError("Tour und Reihenfolge müssen positive ganze Zahlen sein.")
             stopps = gruppen.setdefault(tour, {})
@@ -77,13 +77,13 @@ def bewerten(touren: list[list[int]], geschenke: dict[int, Geschenk]) -> float:
     belastung = 0.0
     for nummer, ids in enumerate(touren, 1):
         tour = []
-        for paket_id in ids:
-            if paket_id not in geschenke:
-                raise ValueError(f"Unbekannte Paket-ID: {paket_id}")
-            if paket_id in gesehen:
-                raise ValueError(f"Paket mehrfach zugeteilt: {paket_id}")
-            gesehen.add(paket_id)
-            tour.append(geschenke[paket_id])
+        for geschenk_id in ids:
+            if geschenk_id not in geschenke:
+                raise ValueError(f"Unbekannte Geschenk-ID: {geschenk_id}")
+            if geschenk_id in gesehen:
+                raise ValueError(f"Geschenk mehrfach zugeteilt: {geschenk_id}")
+            gesehen.add(geschenk_id)
+            tour.append(geschenke[geschenk_id])
         ladung = math.fsum(g.gewicht for g in tour)
         if ladung > KAPAZITAET + 1e-9:
             raise ValueError(f"Tour {nummer} überschreitet die Kapazität: {ladung:.3f} kg")
@@ -96,7 +96,7 @@ def bewerten(touren: list[list[int]], geschenke: dict[int, Geschenk]) -> float:
             ort = ziel
         belastung += distanz(ort, NORDPOL) * SCHLITTEN
     if len(gesehen) != len(geschenke):
-        raise ValueError(f"{len(geschenke) - len(gesehen)} Pakete fehlen.")
+        raise ValueError(f"{len(geschenke) - len(gesehen)} Geschenke fehlen.")
     return belastung
 
 

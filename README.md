@@ -40,10 +40,10 @@ Die Rentierbelastung dieser Tour beträgt **60 000 + 15 000 + 12 000 = 87 000 kg
 
 Die Datei `santa_geschenke.csv` enthält `GiftId`, `Latitude`, `Longitude` und `Weight`. Die Werte sind durch Semikolons getrennt. Die Winkel stehen in Grad, die Gewichte in kg.
 
-Erstellen Sie eine CSV-Datei mit den Spalten `tour`, `reihenfolge` und `paket_id`. Jede Zeile steht für ein Geschenk. Die Reihenfolge beginnt in jeder Tour bei 1 und ist lückenlos. Nordpol, Hin- und Rückflug werden beim Prüfen ergänzt.
+Erstellen Sie eine CSV-Datei mit den Spalten `tour`, `reihenfolge` und `GiftId`. Die Spalte `GiftId` enthält dieselbe Geschenk-ID wie in `santa_geschenke.csv`. Jede Zeile steht für ein Geschenk. Die Reihenfolge beginnt in jeder Tour bei 1 und ist lückenlos. Nordpol, Hin- und Rückflug werden beim Prüfen ergänzt.
 
 ```csv
-tour,reihenfolge,paket_id
+tour,reihenfolge,GiftId
 1,1,1
 1,2,2517
 1,3,4934
